@@ -1,0 +1,23 @@
+[package]
+name = "deck-youtube-atom"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "A Braiins Deck widget library: a YouTube channel's latest uploads from its Atom feed"
+
+[workspace]
+
+[features]
+# Exposes `fuel::assert_within_budget` to widget crates' tests.
+fuel-probe = []
+
+[dependencies]
+bmc-wasm-sdk = { git = "https://github.com/BraiinsForge/bmc-main", branch = "bmcpkgs/stable-26.11" }
+quick-xml = "=0.37.5"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
