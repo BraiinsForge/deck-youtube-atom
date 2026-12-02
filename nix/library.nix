@@ -2,6 +2,7 @@
 , stdenv
 , makeRustPlatform
 , mkShell
+, runCommand
 , ii
 , python3
 , git
@@ -62,6 +63,12 @@ in
         cargo test --locked --offline --lib --target wasm32-unknown-unknown
     '';
   };
+
+  font-coverage = runCommand "font-coverage" { nativeBuildInputs = [ python3 ]; } ''
+    python3 ${src}/scripts/font-coverage.py ${fonts} > generated.rs
+    diff -u ${src}/src/font_coverage.rs generated.rs
+    touch $out
+  '';
 
   devShell = mkShell {
     packages = [ toolchain python git ];

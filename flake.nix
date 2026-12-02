@@ -31,7 +31,7 @@
       });
 
       checks = forAllSystems (system: {
-        inherit (perSystem system) clippy fmt tests;
+        inherit (perSystem system) clippy fmt tests font-coverage;
       });
 
       devShells = forAllSystems (system: {
