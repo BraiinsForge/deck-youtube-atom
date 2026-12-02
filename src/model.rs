@@ -27,8 +27,7 @@ pub(crate) struct Upload {
     pub(crate) likes: Option<u64>,
 }
 
-#[derive(Clone, Debug)]
-#[cfg_attr(not(test), expect(dead_code, reason = "read from Task 4"))]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub(crate) struct Document {
     pub(crate) channel: String,
     pub(crate) uploads: Vec<Upload>,
@@ -141,7 +140,6 @@ pub(crate) fn cut(w: f32, h: f32, aspect: f32) -> (f32, f32) {
 // Keep the most recent 512 IDs, including delayed/out-of-order publications.
 // The floor only advances when old history is evicted, never on each poll.
 #[derive(Default, Debug)]
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 4"))]
 pub(crate) struct History {
     pub(crate) initialized: bool,
     pub(crate) floor: i64,
@@ -149,7 +147,6 @@ pub(crate) struct History {
     pub(crate) unread: usize,
 }
 
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 4"))]
 impl History {
     pub(crate) fn observe(&mut self, uploads: &[Upload]) -> usize {
         let added = if self.initialized {

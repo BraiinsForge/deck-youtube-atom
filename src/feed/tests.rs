@@ -1,6 +1,6 @@
 use std::borrow::Cow;
 
-use bmc_wasm_sdk::wasm_test;
+use bmc_wasm_sdk::{Verdict, cache, wasm_test};
 
 use super::*;
 use crate::model::Upload;
@@ -240,4 +240,191 @@ fn the_url_follows_the_endpoint() {
         query.url(Endpoint::ChannelFeed),
         format!("https://www.youtube.com/feeds/videos.xml?channel_id={CHANNEL}")
     );
+}
+
+const NOW: i64 = 1_800_000_000;
+
+fn query(content: Content) -> Query {
+    Query::of(&config(
+        Some(Source::Channel(FIXTURE_CHANNEL.into())),
+        content,
+    ))
+    .expect("a source")
+}
+
+/// A state with nothing on flash, as on a first start.
+fn fresh(query: Query) -> FeedState {
+    cache::evict(&query.key("feed"));
+    cache::evict(&query.key("history"));
+    FeedState::restore(query)
+}
+
+fn empty_feed() -> String {
+    let first = XML.find("<entry>").expect("BUG: the fixture has entries");
+    let last = XML.rfind("</entry>").expect("BUG: the fixture has entries") + "</entry>".len();
+    format!("{}{}", &XML[..first], &XML[last..])
+}
+
+#[wasm_test]
+fn a_good_reply_is_shown_and_saved_for_the_next_start() {
+    let mut state = fresh(query(Content::All));
+    assert_eq!(
+        state.reply(Answer::Ok, XML.as_bytes(), NOW),
+        (Verdict::Accept, ListChange::Changed)
+    );
+    assert_eq!(state.last, LastCheck::Succeeded);
+    let next = FeedState::restore(query(Content::All));
+    assert_eq!(
+        next.shown.map(|d| d.uploads.len()),
+        Some(2),
+        "the next start shows it before the first fetch"
+    );
+    assert!(
+        next.restored.is_some(),
+        "the card can say how old the restored list is"
+    );
+}
+
+#[wasm_test]
+fn the_same_list_again_is_no_change() {
+    let mut state = fresh(query(Content::All));
+    state.reply(Answer::Ok, XML.as_bytes(), NOW);
+    assert_eq!(
+        state.reply(Answer::Ok, XML.as_bytes(), NOW + 300).1,
+        ListChange::Same
+    );
+}
+
+#[wasm_test]
+fn an_empty_result_keeps_a_match_that_scrolled_out() {
+    let mut state = fresh(query(Content::All));
+    state.reply(Answer::Ok, XML.as_bytes(), NOW);
+    assert_eq!(
+        state.reply(Answer::Ok, empty_feed().as_bytes(), NOW + 300),
+        (Verdict::Accept, ListChange::Same)
+    );
+    assert_eq!(state.shown.as_ref().map(|d| d.uploads.len()), Some(2));
+}
+
+#[wasm_test]
+fn a_feed_saved_under_another_title_filter_is_never_restored() {
+    let mut state = fresh(query(Content::All));
+    state.reply(Answer::Ok, XML.as_bytes(), NOW);
+    let mut other = config(Some(Source::Channel(FIXTURE_CHANNEL.into())), Content::All);
+    other.title_excludes = Some(Cow::Borrowed("something else"));
+    let other = Query::of(&other).expect("a source");
+    assert_eq!(
+        other.key("feed"),
+        query(Content::All).key("feed"),
+        "the same entry, another identity"
+    );
+    assert!(FeedState::restore(other).shown.is_none());
+}
+
+#[wasm_test]
+fn the_derived_playlist_falls_back_to_the_channel_feed_on_its_own_fault_only() {
+    for answer in [Answer::Ok, Answer::ClientError] {
+        let mut state = fresh(query(Content::Videos));
+        assert!(state.url().contains("playlist_id=UULF"));
+        assert_eq!(
+            state.reply(answer, b"not a feed", NOW),
+            (Verdict::RetryAfter(1_000), ListChange::Same)
+        );
+        assert!(
+            state.url().contains("channel_id="),
+            "{answer:?} is the playlist's fault"
+        );
+        assert_eq!(
+            state.last,
+            LastCheck::NotYet,
+            "a fallback is not a failed check"
+        );
+    }
+    let mut state = fresh(query(Content::Videos));
+    assert_eq!(
+        state.reply(Answer::Failed, b"", NOW).0,
+        Verdict::RetryAfter(5_000)
+    );
+    assert!(
+        state.url().contains("playlist_id=UULF"),
+        "a network failure would hit the channel feed too"
+    );
+    assert_eq!(state.last, LastCheck::Failed);
+}
+
+#[wasm_test]
+fn all_uploads_never_fall_back() {
+    let mut state = fresh(query(Content::All));
+    assert_eq!(
+        state.reply(Answer::ClientError, b"", NOW).0,
+        Verdict::RetryAfter(5_000)
+    );
+    assert_eq!(state.last, LastCheck::Failed);
+}
+
+#[wasm_test]
+fn startup_failures_retry_after_5_s_three_times_then_every_minute() {
+    let mut state = fresh(query(Content::All));
+    let retries: Vec<_> = (0..4)
+        .map(|_| state.reply(Answer::Failed, b"", NOW).0)
+        .collect();
+    assert_eq!(
+        retries,
+        [
+            Verdict::RetryAfter(5_000),
+            Verdict::RetryAfter(5_000),
+            Verdict::RetryAfter(5_000),
+            Verdict::RetryAfter(60_000)
+        ]
+    );
+    state.reply(Answer::Ok, XML.as_bytes(), NOW);
+    assert_eq!(
+        state.reply(Answer::Failed, b"", NOW).0,
+        Verdict::RetryAfter(60_000),
+        "only before a first success"
+    );
+}
+
+#[wasm_test]
+fn a_failure_keeps_the_list_and_the_next_good_reply_clears_it() {
+    let mut state = fresh(query(Content::All));
+    state.reply(Answer::Ok, XML.as_bytes(), NOW);
+    state.reply(Answer::Failed, b"", NOW + 300);
+    assert_eq!(
+        (state.last, state.checked),
+        (LastCheck::Failed, Some(NOW)),
+        "the card says data from NOW"
+    );
+    assert!(state.shown.is_some());
+    state.reply(Answer::Ok, XML.as_bytes(), NOW + 600);
+    assert_eq!(state.last, LastCheck::Succeeded);
+}
+
+#[wasm_test]
+fn an_unusable_body_keeps_the_list_and_counts_as_a_failed_check() {
+    let mut state = fresh(query(Content::All));
+    state.reply(Answer::Ok, XML.as_bytes(), NOW);
+    let unfinished = &XML.as_bytes()[..XML
+        .rfind("</feed>")
+        .expect("BUG: the fixture closes its root")];
+    assert_eq!(
+        state.reply(Answer::Ok, unfinished, NOW + 300),
+        (Verdict::RetryAfter(60_000), ListChange::Same)
+    );
+    assert_eq!(state.last, LastCheck::Failed);
+    assert_eq!(
+        state.shown.as_ref().map(|d| d.uploads.len()),
+        Some(2),
+        "the last good list stays"
+    );
+}
+
+#[wasm_test]
+fn a_network_change_retries_only_a_failed_or_unchecked_feed() {
+    let mut state = fresh(query(Content::All));
+    assert!(state.needs_retry(), "no check has run yet");
+    state.reply(Answer::Ok, XML.as_bytes(), NOW);
+    assert!(!state.needs_retry());
+    state.reply(Answer::Failed, b"", NOW);
+    assert!(state.needs_retry());
 }

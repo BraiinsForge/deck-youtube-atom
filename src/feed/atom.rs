@@ -296,7 +296,6 @@ fn finish(
     })
 }
 
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 4"))]
 pub(crate) fn parse(body: &[u8], expected_channel: &str) -> Option<Document> {
     read(body, expected_channel, bmc_wasm_sdk::parse_datetime)
 }
