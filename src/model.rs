@@ -6,7 +6,7 @@ pub(crate) enum UploadKind {
 }
 
 impl UploadKind {
-    #[expect(dead_code, reason = "used from Task 7")]
+    #[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
     pub(crate) fn label(self) -> &'static str {
         match self {
             Self::Video => "Video",
