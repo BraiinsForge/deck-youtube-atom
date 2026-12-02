@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCexampleChannel00000000"/>
+ <id>yt:channel:exampleChannel00000000</id>
+ <yt:channelId>exampleChannel00000000</yt:channelId>
+ <title>Ukázkové studio</title>
+ <published>2019-03-14T10:00:00+00:00</published>
+ <entry>
+  <id>yt:video:exampleVid3</id>
+  <yt:videoId>exampleVid3</yt:videoId>
+  <yt:channelId>UCexampleChannel00000000</yt:channelId>
+  <title>Nová dílna: první den po stěhování</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=exampleVid3"/>
+  <published>2026-11-25T19:02:00+00:00</published>
+  <media:group>
+   <media:title>Nová dílna: první den po stěhování</media:title>
+   <media:thumbnail url="https://i2.ytimg.com/vi/exampleVid3/hqdefault.jpg" width="480" height="360"/>
+   <media:community>
+    <media:starRating count="6" average="5.00" min="1" max="5"/>
+    <media:statistics views="41"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:exampleVid1</id>
+  <yt:videoId>exampleVid1</yt:videoId>
+  <yt:channelId>UCexampleChannel00000000</yt:channelId>
+  <title>Jak postavit dřevěnou lavičku za jeden víkend 🪚</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=exampleVid1"/>
+  <published>2026-11-22T17:00:00+00:00</published>
+  <media:group>
+   <media:title>Jak postavit dřevěnou lavičku za jeden víkend 🪚</media:title>
+   <media:thumbnail url="https://i2.ytimg.com/vi/exampleVid1/hqdefault.jpg" width="480" height="360"/>
+   <media:community>
+    <media:starRating count="214" average="5.00" min="1" max="5"/>
+    <media:statistics views="12763"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:exampleVid2</id>
+  <yt:videoId>exampleVid2</yt:videoId>
+  <yt:channelId>UCexampleChannel00000000</yt:channelId>
+  <title>Proč praská omítka?</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/exampleVid2"/>
+  <published>2026-11-15T17:00:00+00:00</published>
+  <media:group>
+   <media:title>Proč praská omítka?</media:title>
+   <media:thumbnail url="https://i3.ytimg.com/vi/exampleVid2/hqdefault.jpg" width="480" height="360"/>
+   <media:community>
+    <media:starRating count="1" average="5.00" min="1" max="5"/>
+    <media:statistics views="1250"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

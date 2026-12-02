@@ -1,0 +1,20 @@
+# Visual capture of the packaged widget, rendered by bmc-main's wasm-capture.
+# The fixture is written by scripts/capture-fixture.py. The widget supports
+# only the full 1280 × 480 screen.
+
+# Settle a few frames after the feed and thumbnail arrive.
+settle_delay = 5
+
+[fixtures.bmc100-full]
+path = "fixtures/feed-v1.jsonl.gz"
+target = "bmc100:full"
+
+# A newer upload appears at the next check and leads at once.
+[fixtures.bmc100-full-new-video]
+path = "fixtures/new-video-v1.jsonl.gz"
+target = "bmc100:full"
+
+# Fifteen uploads with descriptions as long as YouTube allows.
+[fixtures.bmc100-full-long-feed]
+path = "fixtures/long-feed-v1.jsonl.gz"
+target = "bmc100:full"

@@ -23,7 +23,7 @@
     in
     {
       packages = forAllSystems (system: {
-        inherit (perSystem system) wasm-test-runner;
+        inherit (perSystem system) nar captures wasm-test-runner;
         # bmc-main's fonts are a bare store path, and a flake's packages must be derivations.
         fonts = bmc-main.legacyPackages.${system}.pkgs.runCommand "bmc-fonts" { } ''
           ln -s ${bmc-main.legacyPackages.${system}.fonts} $out
@@ -31,7 +31,7 @@
       });
 
       checks = forAllSystems (system: {
-        inherit (perSystem system) clippy fmt tests font-coverage;
+        inherit (perSystem system) nar captures clippy fmt tests font-coverage;
       });
 
       devShells = forAllSystems (system: {
