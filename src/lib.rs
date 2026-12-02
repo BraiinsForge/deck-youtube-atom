@@ -4,6 +4,7 @@ use std::borrow::Cow;
 
 use bmc_wasm_sdk::Bitmap;
 
+mod avatar;
 mod feed;
 mod font_coverage;
 mod model;

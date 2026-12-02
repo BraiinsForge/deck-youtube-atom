@@ -425,7 +425,6 @@ const AVATAR_HOSTS: [&str; 2] = [
 pub(crate) const AVATAR_PX: usize = 72;
 
 /// The address to fetch for a channel picture's image address, as copied from YouTube.
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 6"))]
 pub(crate) fn avatar_url(address: &str) -> Option<String> {
     let address = address.trim();
     if !AVATAR_HOSTS.iter().any(|host| address.starts_with(host))
