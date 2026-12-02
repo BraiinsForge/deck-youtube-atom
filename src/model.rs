@@ -91,7 +91,6 @@ pub(crate) fn contain(width: f32, height: f32, aspect: f32) -> (f32, f32) {
     }
 }
 
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 5"))]
 pub(crate) fn fit_native(width: f32, height: f32, source_w: f32, source_h: f32) -> (f32, f32) {
     let (w, h) = contain(
         width.min(source_w),
@@ -131,7 +130,6 @@ pub(crate) fn count(n: u64, noun: &str) -> String {
 }
 
 /// The centred `aspect` cut of a `w`×`h` source, no larger than the 640 × 360 decode.
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 5"))]
 pub(crate) fn cut(w: f32, h: f32, aspect: f32) -> (f32, f32) {
     let (cut_w, cut_h) = contain(w, h, aspect);
     fit_native(640.0, 360.0, cut_w, cut_h)

@@ -8,6 +8,7 @@ mod feed;
 mod font_coverage;
 mod model;
 mod settings;
+mod thumbnails;
 
 pub use feed::Content;
 
