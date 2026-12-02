@@ -9,7 +9,10 @@ mod feed;
 mod font_coverage;
 mod model;
 mod settings;
+#[expect(dead_code, reason = "no widget holds a Show yet")]
+mod show;
 mod thumbnails;
+mod view;
 
 pub use feed::Content;
 
