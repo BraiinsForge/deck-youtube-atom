@@ -12,3 +12,4 @@ cargo clippy --locked --workspace --target wasm32-unknown-unknown --lib --tests 
 : "${BMC_WASM_TEST_RUNNER:?set it to a built wasm-test binary; see the README}"
 CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=$BMC_WASM_TEST_RUNNER \
     cargo test --locked --lib --target wasm32-unknown-unknown
+CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=$BMC_WASM_TEST_RUNNER scripts/fuel.sh

@@ -7,6 +7,8 @@ use bmc_wasm_sdk::{Bitmap, Part, request_frame};
 mod avatar;
 mod feed;
 mod font_coverage;
+#[cfg(any(test, feature = "fuel-probe"))]
+pub mod fuel;
 mod model;
 mod settings;
 mod show;

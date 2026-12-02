@@ -119,6 +119,8 @@ in
     buildPhase = ''
       CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=${wasm-test-runner}/bin/wasm-test \
         cargo test --locked --offline --lib --target wasm32-unknown-unknown
+      CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER=${wasm-test-runner}/bin/wasm-test \
+        bash scripts/fuel.sh --offline
     '';
   };
 
