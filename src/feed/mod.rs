@@ -157,7 +157,6 @@ pub(crate) struct Query {
 
 impl Query {
     /// `None` when there is no source or its IDs are not valid: such a widget never checks.
-    #[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
     pub(crate) fn of(config: &ChannelConfig) -> Option<Self> {
         let (channel, playlist) = match config.source.as_ref()? {
             Source::Channel(channel) => (channel_id(channel)?, None),
@@ -258,7 +257,6 @@ pub(crate) struct FeedState {
     /// When the last check succeeded, in Unix seconds.
     pub(crate) checked: Option<i64>,
     /// When the list restored at startup was saved, in Unix seconds.
-    #[cfg_attr(not(test), expect(dead_code, reason = "read from Task 7"))]
     pub(crate) restored: Option<i64>,
     pub(crate) last: LastCheck,
     pub(crate) phase: Phase,
@@ -366,14 +364,12 @@ impl FeedState {
 }
 
 /// The poll on the feed URL and the list it keeps; tells `Show` after every check.
-#[expect(dead_code, reason = "used from Task 7")]
 pub(crate) struct Feed {
     state: FeedState,
     poll: Poll,
     news: Notify<ListChange>,
 }
 
-#[expect(dead_code, reason = "used from Task 7")]
 impl Feed {
     pub(crate) fn new(query: Query, news: Notify<ListChange>) -> Part<Self> {
         Part::new_cyclic(|me| Self {

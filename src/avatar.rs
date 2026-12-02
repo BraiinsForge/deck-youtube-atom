@@ -50,7 +50,6 @@ pub(crate) struct Picture {
     ready: Notify<()>,
 }
 
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
 impl Picture {
     pub(crate) fn new(avatar: Avatar, ready: Notify<()>) -> Part<Self> {
         Part::new_cyclic(|me| {

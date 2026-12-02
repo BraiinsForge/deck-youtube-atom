@@ -2,7 +2,6 @@
 
 /// The rotation and the counts shown, reread on every frame so a change only redraws.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
 pub(crate) struct Settings {
     pub shown: usize,
     pub period: i64,
@@ -11,13 +10,11 @@ pub(crate) struct Settings {
 }
 
 impl Settings {
-    #[expect(dead_code, reason = "used from Task 7")]
     pub(crate) fn current() -> Self {
         let params = bmc_wasm_sdk::params::current();
         Self::from_lookup(|key| params.get_i32(key), |key| params.get_bool(key))
     }
 
-    #[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
     pub(crate) fn from_lookup(
         i32s: impl Fn(&str) -> Option<i32>,
         bools: impl Fn(&str) -> Option<bool>,

@@ -6,7 +6,6 @@ pub(crate) enum UploadKind {
 }
 
 impl UploadKind {
-    #[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
     pub(crate) fn label(self) -> &'static str {
         match self {
             Self::Video => "Video",
@@ -57,7 +56,6 @@ pub(crate) fn thumbnail_url(url: &str) -> bool {
 
 /// Keep characters covered by the pinned host's sans/fallback fonts.
 /// Formatting-only emoji characters must not survive a removed glyph.
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
 pub(crate) fn display_name(value: &str, fallback: &str) -> String {
     let filtered: String = value.chars().filter_map(|c| {
         let cp = c as u32;
@@ -103,7 +101,6 @@ pub(crate) fn fit_native(width: f32, height: f32, source_w: f32, source_h: f32) 
 /// Seconds from `time` to `now`, or `None` when the clock has not reached `time`,
 /// as after a Deck without network starts its clock in 2000.
 /// An hour of slack keeps ages on a clock running a little behind YouTube's.
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
 pub(crate) fn elapsed(now: i64, time: i64) -> Option<i64> {
     const SLACK_SECS: i64 = 3600;
     let secs = now.saturating_sub(time);
@@ -111,7 +108,6 @@ pub(crate) fn elapsed(now: i64, time: i64) -> Option<i64> {
 }
 
 /// A count as YouTube shortens it, rounded down: 999, 1.2K, 12K, 1.2M.
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
 pub(crate) fn count(n: u64, noun: &str) -> String {
     const UNITS: [(u64, &str); 3] = [(1_000_000_000, "B"), (1_000_000, "M"), (1_000, "K")];
     let plural = if n == 1 { "" } else { "s" };
@@ -219,14 +215,12 @@ impl History {
 
 /// Which upload is shown: the one whose turn it is, counted in whole turns since `anchor`.
 #[derive(Default)]
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
 pub(crate) struct Rotation {
     /// The newest upload; a new one restarts the rotation at it.
     lead: String,
     anchor: i64,
 }
 
-#[cfg_attr(not(test), expect(dead_code, reason = "used from Task 7"))]
 impl Rotation {
     /// Restarts the rotation at the newest upload when a new one arrives.
     pub(crate) fn follow(&mut self, lead: &str, now: i64) {

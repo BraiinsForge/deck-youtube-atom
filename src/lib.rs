@@ -2,19 +2,20 @@
 
 use std::borrow::Cow;
 
-use bmc_wasm_sdk::Bitmap;
+use bmc_wasm_sdk::{Bitmap, Part, request_frame};
 
 mod avatar;
 mod feed;
 mod font_coverage;
 mod model;
 mod settings;
-#[expect(dead_code, reason = "no widget holds a Show yet")]
 mod show;
 mod thumbnails;
 mod view;
 
 pub use feed::Content;
+
+use crate::show::Show;
 
 /// Whose uploads a widget shows.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -110,6 +111,51 @@ impl ChannelConfig {
             title_excludes: owned("title_excludes"),
             socials: Cow::Owned(socials),
         }
+    }
+}
+
+/// A YouTube channel's card; a widget forwards its hooks here.
+pub struct Channel(Part<Show>);
+
+impl Channel {
+    /// Restores the last good list from flash; the first check waits for the first frame.
+    pub fn new(config: ChannelConfig) -> Self {
+        Self(Show::new(config))
+    }
+
+    /// Takes a new configuration; only a changed source or filter restarts the feed.
+    pub fn reconfigure(&mut self, config: ChannelConfig) {
+        self.0.with_mut(|show| show.reconfigure(config));
+    }
+
+    /// Draws the card; the first call starts the checks.
+    pub fn render(&mut self, _delta_ms: u32) {
+        self.0.with_mut(Show::render);
+    }
+
+    /// Recovers the thumbnail decodes a sleep cut short.
+    pub fn on_wake(&mut self) {
+        self.0.with_mut(Show::on_wake);
+    }
+
+    /// Redraws the card; a touch has no other effect.
+    pub fn on_touch(&mut self) {
+        request_frame();
+    }
+
+    /// Redraws the card with the new system state.
+    pub fn on_system_update(&mut self) {
+        request_frame();
+    }
+
+    /// Checks at once unless the last check succeeded.
+    pub fn on_network_update(&mut self) {
+        self.0.with_mut(Show::on_network_update);
+    }
+
+    /// The user's settings are reread on every frame.
+    pub fn on_params_update(&mut self) {
+        request_frame();
     }
 }
 

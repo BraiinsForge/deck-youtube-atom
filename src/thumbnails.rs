@@ -34,7 +34,6 @@ pub(crate) fn frame(kind: UploadKind) -> Option<f32> {
 }
 
 /// Drops what earlier versions left on flash.
-#[expect(dead_code, reason = "used from Task 7")]
 pub(crate) fn forget_legacy() {
     for tag in LEGACY_TAGS {
         cache::evict(tag);
@@ -238,7 +237,6 @@ pub(crate) struct Thumbnails {
     ready: Notify<()>,
 }
 
-#[expect(dead_code, reason = "used from Task 7")]
 impl Thumbnails {
     pub(crate) fn new(ready: Notify<()>) -> Part<Self> {
         Part::new_cyclic(|me| Self {
