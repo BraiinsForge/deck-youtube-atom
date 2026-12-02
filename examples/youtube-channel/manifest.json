@@ -1,0 +1,162 @@
+{
+  "uid": "f62f5795-1303-4fbe-8975-cf5b35fe812a",
+  "version": "0.3.0",
+  "name": "YouTube Channel",
+  "description": "Latest public upload of one YouTube channel.",
+  "binary": "bin/youtube-channel",
+  "icon": "assets/icon.svg",
+  "category": "utility",
+  "supported_viewports": [
+    {
+      "type": "rectangular",
+      "min_width": 1280,
+      "max_width": 1280,
+      "min_height": 480,
+      "max_height": 480
+    }
+  ],
+  "config_help": "One instance monitors one channel. Enter its UC… channel ID or https://www.youtube.com/channel/UC… URL. Handles are not supported yet.",
+  "params": {
+    "channel": {
+      "name": "Channel ID or /channel/ URL",
+      "type": "string",
+      "default_value": ""
+    },
+    "playlist": {
+      "name": "Playlist ID",
+      "type": "string",
+      "description": "Follow one of the channel's playlists instead of all its uploads: the ID after list= in the playlist's address, such as PL…. Leave blank for the channel's uploads.",
+      "optional": true
+    },
+    "channel_name": {
+      "name": "Name shown",
+      "type": "string",
+      "description": "Shown in place of the channel's own name, such as the name of the show the title filter picks. Leave blank to show the channel's name.",
+      "optional": true
+    },
+    "avatar_url": {
+      "name": "Channel picture",
+      "type": "string",
+      "description": "Image address of the channel picture: on YouTube, right-click the picture and copy the image address. Only yt3.ggpht.com and yt3.googleusercontent.com addresses are used. Leave blank to hide.",
+      "optional": true
+    },
+    "content_filter": {
+      "name": "Show uploads",
+      "type": "string",
+      "default_value": "videos",
+      "enum_values": [
+        {
+          "value": "all",
+          "label": "All uploads"
+        },
+        {
+          "value": "videos",
+          "label": "Standard videos"
+        },
+        {
+          "value": "shorts",
+          "label": "Shorts only"
+        }
+      ],
+      "description": "Uses the link supplied by YouTube. Unrecognized links appear only in All uploads."
+    },
+    "videos_shown": {
+      "name": "Videos shown",
+      "type": "integer",
+      "default_value": 3,
+      "description": "The latest matching uploads take turns on the screen, newest first. Tap the thumbnail to move to the next.",
+      "enum_values": [
+        { "value": 1, "label": "1 (the latest only)" },
+        { "value": 2, "label": "2" },
+        { "value": 3, "label": "3" },
+        { "value": 4, "label": "4" },
+        { "value": 5, "label": "5" }
+      ]
+    },
+    "seconds_per_video": {
+      "name": "Seconds per video",
+      "type": "integer",
+      "default_value": 15,
+      "enum_values": [
+        { "value": 10, "label": "10 seconds" },
+        { "value": 15, "label": "15 seconds" },
+        { "value": 30, "label": "30 seconds" },
+        { "value": 60, "label": "1 minute" }
+      ]
+    },
+    "title_contains": {
+      "name": "Title contains",
+      "type": "string",
+      "description": "Show only uploads whose title contains this text, such as a show's name; letter case is ignored. When newer uploads leave none, the last match stays shown. Leave blank to show every title.",
+      "optional": true
+    },
+    "title_excludes": {
+      "name": "Title does not contain",
+      "type": "string",
+      "description": "Leave out uploads whose title contains this text, such as a show another widget shows; letter case is ignored. Leave blank to leave none out.",
+      "optional": true
+    },
+    "show_views": {
+      "name": "Show views",
+      "description": "Show the video's view count beside its age",
+      "type": "boolean",
+      "default_value": false
+    },
+    "show_likes": {
+      "name": "Show likes",
+      "description": "Show the video's like count beside its age",
+      "type": "boolean",
+      "default_value": false
+    },
+    "social_1_platform": {
+      "name": "Social profile 1: platform",
+      "type": "string",
+      "default_value": "none",
+      "enum_values": [
+        {
+          "value": "none",
+          "label": "Hidden"
+        },
+        {
+          "value": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "value": "twitch",
+          "label": "Twitch"
+        }
+      ]
+    },
+    "social_1_handle": {
+      "name": "Social profile 1: handle",
+      "type": "string",
+      "description": "Searchable username or handle, for example @yourname. Shown with the platform logo. Leave blank to hide. No URL or QR code.",
+      "optional": true
+    },
+    "social_2_platform": {
+      "name": "Social profile 2: platform",
+      "type": "string",
+      "default_value": "none",
+      "enum_values": [
+        {
+          "value": "none",
+          "label": "Hidden"
+        },
+        {
+          "value": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "value": "twitch",
+          "label": "Twitch"
+        }
+      ]
+    },
+    "social_2_handle": {
+      "name": "Social profile 2: handle",
+      "type": "string",
+      "description": "Searchable username or handle, for example @yourname. Shown with the platform logo. Leave blank to hide. No URL or QR code.",
+      "optional": true
+    }
+  }
+}

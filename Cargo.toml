@@ -6,6 +6,7 @@ license = "GPL-3.0-or-later"
 description = "A Braiins Deck widget library: a YouTube channel's latest uploads from its Atom feed"
 
 [workspace]
+members = ["examples/youtube-channel"]
 
 [features]
 # Exposes `fuel::assert_within_budget` to widget crates' tests.

@@ -1,0 +1,13 @@
+[package]
+name = "youtube-channel"
+version = "0.3.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bmc-wasm-sdk = { git = "https://github.com/BraiinsForge/bmc-main", branch = "bmcpkgs/stable-26.11" }
+deck-youtube-atom = { path = "../.." }
